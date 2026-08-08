@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi Bắp Yêu ❤️ - Trái Tim Lời Yêu</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,600;0,700;0,800;1,600&family=Comfortaa:wght@700&family=Dancing+Script:wght@700&family=Pacifico&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-pink: #ff4d8d;
+            --hot-pink: #ff1493;
+            --soft-pink: #ffb6c1;
+            --neon-pink: #ff007f;
+            --rose-gold: #ffccd5;
+            --bg-dark: #0a0208;
+            --glass-border: rgba(255, 182, 193, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body,
+        html {
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            overscroll-behavior: none;
+            background-color: var(--bg-dark);
+            font-family: 'Be Vietnam Pro', sans-serif;
+            color: #fff;
+            touch-action: manipulation;
+        }
+
+        /* Ambient Glow Background - Hardware Accelerated */
+        .ambient-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 50% 50%, rgba(255, 20, 147, 0.28) 0%, rgba(255, 77, 141, 0.12) 35%, rgba(10, 2, 8, 0.98) 75%),
+                radial-gradient(circle at 20% 20%, rgba(255, 105, 180, 0.18) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 0, 127, 0.18) 0%, transparent 50%);
+            z-index: 1;
+            transform: translateZ(0);
+            animation: pulseBg 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseBg {
+            0% {
+                opacity: 0.8;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* Canvas for Heart Text Particles */
+        #heartCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            cursor: pointer;
+            transform: translateZ(0);
+            touch-action: manipulation;
+        }
+
+        /* Top Glass Header */
+        .header-bar {
+            position: absolute;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 8px 18px;
+            background: rgba(25, 5, 20, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            box-shadow: 0 8px 32px rgba(255, 20, 147, 0.3);
+            max-width: 95vw;
+        }
+
+        .header-title {
+            font-family: 'Comfortaa', cursive;
+            font-size: 1.05rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, var(--rose-gold) 50%, var(--primary-pink) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .heart-icon-beat {
+            display: inline-block;
+            color: var(--hot-pink);
+            animation: heartBeat 1.2s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+        }
+
+        @keyframes heartBeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            14% {
+                transform: scale(1.3);
+            }
+
+            28% {
+                transform: scale(1);
+            }
+
+            42% {
+                transform: scale(1.2);
+            }
+
+            70% {
+                transform: scale(1);
+            }
+        }
+
+        .controls-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-action {
+            background: linear-gradient(135deg, rgba(255, 77, 141, 0.35), rgba(255, 20, 147, 0.55));
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            padding: 8px 14px;
+            min-height: 40px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            box-shadow: 0 4px 15px rgba(255, 20, 147, 0.2);
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn-action:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, rgba(255, 77, 141, 0.7), rgba(255, 20, 147, 0.9));
+        }
+
+        .btn-action:active {
+            transform: scale(0.95);
+        }
+
+        /* Bottom Floating Prompt */
+        .bottom-hint {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            font-size: 0.85rem;
+            color: var(--rose-gold);
+            opacity: 0.9;
+            letter-spacing: 0.5px;
+            background: rgba(20, 5, 15, 0.6);
+            padding: 8px 18px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 182, 193, 0.2);
+            backdrop-filter: blur(8px);
+            pointer-events: none;
+            animation: bounceHint 2s ease-in-out infinite;
+            white-space: nowrap;
+        }
+
+        @keyframes bounceHint {
+
+            0%,
+            100% {
+                transform: translate(-50%, 0);
+            }
+
+            50% {
+                transform: translate(-50%, -5px);
+            }
+        }
+
+        /* Modal Love Letter */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 2, 8, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            width: 90%;
+            max-width: 460px;
+            max-height: 85vh;
+            background: linear-gradient(145deg, rgba(35, 10, 28, 0.96), rgba(20, 5, 16, 0.98));
+            border: 1.5px solid var(--primary-pink);
+            border-radius: 24px;
+            padding: 26px 22px;
+            box-shadow: 0 20px 50px rgba(255, 0, 127, 0.4);
+            transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            color: #fff;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.7rem;
+            color: var(--rose-gold);
+            margin-bottom: 12px;
+        }
+
+        .modal-body {
+            font-size: 0.92rem;
+            line-height: 1.65;
+            color: #ffe6ee;
+            margin-bottom: 18px;
+            text-align: left;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding-right: 4px;
+            flex: 1;
+        }
+
+        .modal-body p {
+            margin-bottom: 10px;
+        }
+
+        .modal-body p strong {
+            color: var(--primary-pink);
+        }
+
+        .modal-close-btn {
+            background: linear-gradient(135deg, var(--primary-pink), var(--neon-pink));
+            border: none;
+            color: #fff;
+            padding: 12px 28px;
+            min-height: 44px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(255, 20, 147, 0.5);
+            transition: transform 0.2s ease;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .modal-close-btn:hover {
+            transform: scale(1.04);
+        }
+
+        /* Mobile Breakpoint Optimizations (<600px) */
+        @media (max-width: 600px) {
+            .header-bar {
+                width: 95%;
+                top: 12px;
+                padding: 6px 10px;
+                gap: 4px;
+            }
+
+            .header-title {
+                font-size: 0.85rem;
+            }
+
+            .controls-group {
+                gap: 4px;
+            }
+
+            .btn-action {
+                padding: 6px 9px;
+                min-height: 36px;
+                font-size: 0.72rem;
+            }
+
+            .bottom-hint {
+                font-size: 0.72rem;
+                padding: 6px 14px;
+                bottom: 14px;
+                width: 90%;
+                text-align: center;
+            }
+
+            .modal-card {
+                padding: 22px 18px;
+                width: 92%;
+            }
+
+            .modal-header {
+                font-size: 1.5rem;
+            }
+
+            .modal-body {
+                font-size: 0.88rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="ambient-bg"></div>
+
+    <canvas id="heartCanvas"></canvas>
+
+    <!-- Background US-UK Romantic Audio Player (Nhạc có lời) -->
+    <audio id="bgAudio" loop preload="auto">
+        <!-- 1. File MP3 đặt cùng thư mục (nếu có) -->
+        <source src="music.mp3" type="audio/mpeg">
+        <!-- 2. Stephen Sanchez - Until I Found You (Có lời) -->
+        <source
+            src="https://archive.org/download/stephen-sanchez-until-i-found-you/Stephen%20Sanchez%20-%20Until%20I%20Found%20You.mp3"
+            type="audio/mpeg">
+        <!-- 3. Pink Sweat$ - At My Worst (Có lời) -->
+        <source src="https://archive.org/download/pink-sweat-at-my-worst/Pink%20Sweat$%20-%20At%20My%20Worst.mp3"
+            type="audio/mpeg">
+    </audio>
+
+    <div class="header-bar">
+        <div class="header-title">
+            <span class="heart-icon-beat">❤️</span> Gửi Bắp Yêu
+        </div>
+        <div class="controls-group">
+            <button class="btn-action" id="musicBtn" onclick="toggleMusic()">
+                <span id="musicIcon">🎵</span> <span id="musicText">Bật Nhạc</span>
+            </button>
+            <button class="btn-action" onclick="openModal()">
+                💌 Thư Tình
+            </button>
+            <button class="btn-action" onclick="triggerHeartBurst()">
+                🎆 Bắn Tim
+            </button>
+        </div>
+    </div>
+
+    <div class="bottom-hint">
+        ✨ From Peter Nguyen to My Sweetheart ✨
+    </div>
+
+    <!-- Love Letter Modal -->
+    <div class="modal-overlay" id="loveModal">
+        <div class="modal-card">
+            <div class="modal-header">Gửi Bắp ❤️</div>
+            <div class="modal-body">
+                <p>Hi Bắp 👋,</p>
+                <p>• Tập gym chăm chỉ, lo học hành ăn uống đầy đủ nhá! 🏋️‍♀️🍱</p>
+                <p>• Thích smoothie bảo anh mua cho uống, nhắn tin thì rep lẹ lẹ cho anh bớt bồn chồn nha :))) 🧋📱</p>
+                <p>• <strong>Cấm đi chơi với thằng nào ngoài anh :))))</strong> không là... 😼😈</p>
+                <p>• Cười tươi chứ đừng cằn nhằn tiêu cực nha em, xấu gái giờ! 😜✨</p>
+                <p>• Chúc em luôn vui vẻ, kiên trì, cố gắng theo đuổi mục tiêu, cuộc đời luôn dịu dàng với em nè 💖🌸
+                </p>
+            </div>
+            <button class="modal-close-btn" onclick="closeModal()">Chụt 💖</button>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. PHRASES LIST FOR "BẮP" ---
+        const bapPhrases = [
+            // User requested phrases
+            "Bắp đít bự 🍑",
+            "Bắp xink gái ✨",
+            "Bắp 2000% tích cực ⚡",
+            "Con Bắp nghiện gym 🏋️‍♀️",
+            "Iu Bắp 💖",
+            "Bắp mỏ hỗn 😈",
+            "Bắp bướng vch 😼",
+            "Bắp hay ăn cheat bánh tráng trộn 🗞️",
+            "Bắp mê gà rán 🍗",
+            "Đi ăn buffet không em 🥩",
+
+            // Extra cute & affectionate phrases
+            "Bắp đáng iu số 1 🥇",
+            "Bắp em bé 🍼",
+            "Bắp hay dỗi 🥺",
+            "Bắp cuồng đồ ngọt 🧋",
+            "Bắp siêu đáng yêu 🥰",
+            "Bắp thơm tho 🌸",
+            "Bắp lười ngủ nướng 😴",
+            "Bắp nũng nịu 🐱",
+            "Thương Bắp nhất trên đời 💕",
+            "Bắp 100 điểm 💯",
+            "Bắp xinh xịn mịn ✨",
+            "Bắp hay cằn nhằn 😤",
+            "Bắp bé bỏng 👶",
+            "Bắp công chúa 👑",
+            "Bắp hay ăn vặt 🍿",
+            "Bắp béo mầm 🥟",
+            "Mê Bắp xỉu up xỉu down 💫",
+            "Bắp mãi đỉnh 🚀",
+            "Bắp cục cưng 🧸",
+            "Bắp siêu anh hùng 🦸‍♀️",
+            "Bắp nụ cười tỏa nắng ☀️",
+            "Bắp giận lẫy 😒",
+            "Bắp thích ôm 🫂",
+            "Bắp mèo con 🐾",
+            "Bắp dễ thương hết nấc 💖",
+            "Yêu Bắp nhất trần đời ❤️",
+            "Bắp 10/10 🌟",
+            "Cục vàng Bắp 💛",
+            "Moahhh Bắp 💋",
+            "Cầu lông không em "
+        ];
+
+        // --- 2. HIGH PERFORMANCE CANVAS ENGINE ---
+        const canvas = document.getElementById('heartCanvas');
+        const ctx = canvas.getContext('2d', { alpha: true });
+
+        let width, height;
+
+        function resizeCanvas() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+        }
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            initParticles();
+        });
+        resizeCanvas();
+
+        // Parametric Heart Formula
+        function getHeartPoint(t, scale) {
+            const x = 16 * Math.pow(Math.sin(t), 3);
+            const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+            return { x: x * scale, y: y * scale };
+        }
+
+        const fontFamilies = [
+            "'Be Vietnam Pro', sans-serif",
+            "'Comfortaa', cursive",
+            "'Dancing Script', cursive"
+        ];
+
+        const pinkColors = [
+            '#ff4d8d', '#ff1493', '#ff69b4', '#ffb6c1',
+            '#ff007f', '#ffd1dc', '#ffffff', '#ff80ab'
+        ];
+
+        class TextParticle {
+            constructor(text, baseHeartPos, isKeyPhrase) {
+                this.text = text;
+                this.baseX = baseHeartPos.x;
+                this.baseY = baseHeartPos.y;
+                this.isKey = isKeyPhrase;
+
+                const isMobile = width < 600;
+                const baseSize = isMobile ? (isKeyPhrase ? Math.floor(Math.random() * 3 + 13) : Math.floor(Math.random() * 3 + 9.5)) 
+                                         : (isKeyPhrase ? Math.floor(Math.random() * 5 + 16) : Math.floor(Math.random() * 5 + 11));
+
+                this.font = isKeyPhrase
+                    ? `700 ${baseSize}px ${fontFamilies[0]}`
+                    : `${Math.random() > 0.5 ? '600' : '400'} ${baseSize}px ${fontFamilies[Math.floor(Math.random() * fontFamilies.length)]}`;
+
+                this.color = pinkColors[Math.floor(Math.random() * pinkColors.length)];
+                this.angleOffset = Math.random() * Math.PI * 2;
+                this.floatRadius = isMobile ? (Math.random() * 3 + 1.5) : (Math.random() * 5 + 2);
+                this.rotation = (Math.random() - 0.5) * 0.22;
+
+                this.renderX = 0;
+                this.renderY = 0;
+                this.targetX = 0;
+                this.targetY = 0;
+                this.offsetX = 0;
+                this.offsetY = 0;
+            }
+
+            update(time, centerX, centerY, pulse, mouseX, mouseY) {
+                const px = centerX + this.baseX * pulse;
+                const py = centerY + this.baseY * pulse;
+
+                const floatX = Math.cos(time * 1.5 + this.angleOffset) * this.floatRadius;
+                const floatY = Math.sin(time * 1.5 + this.angleOffset) * this.floatRadius;
+
+                // Fast distance check
+                const dx = (px + floatX) - mouseX;
+                const dy = (py + floatY) - mouseY;
+                const distSq = dx * dx + dy * dy;
+                const maxDist = 110;
+                const maxDistSq = maxDist * maxDist;
+
+                if (distSq < maxDistSq && distSq > 0) {
+                    const dist = Math.sqrt(distSq);
+                    const force = (1 - dist / maxDist) * 28;
+                    this.targetX = (dx / dist) * force;
+                    this.targetY = (dy / dist) * force;
+                } else {
+                    this.targetX = 0;
+                    this.targetY = 0;
+                }
+                this.offsetX += (this.targetX - this.offsetX) * 0.12;
+                this.offsetY += (this.targetY - this.offsetY) * 0.12;
+                this.renderX = px + floatX + this.offsetX;
+                this.renderY = py + floatY + this.offsetY;
+            }
+
+            draw(ctx) {
+                ctx.save();
+                ctx.translate(this.renderX, this.renderY);
+                ctx.rotate(this.rotation);
+                ctx.font = this.font;
+                ctx.fillStyle = this.color;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(this.text, 0, 0);
+                ctx.restore();
+            }
+        }
+
+        // Fast Spectacular Burst Particles
+        // Fast Spectacular Burst Particles (FULL SCREEN EXPLOSION)
+        const heartEmojis = ['💖', '💗', '💓', '💕', '❤️', '💘', '💝', '💞', '💟', '😍', '🥰', '✨', '⚡', '🌸', '🎀', '👑'];
+
+        class BurstParticle {
+            constructor(x, y, text = null, isHeartEmoji = true) {
+                this.x = x;
+                this.y = y;
+                this.text = text;
+                this.isHeartEmoji = isHeartEmoji;
+                this.emoji = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                
+                const angle = Math.random() * Math.PI * 2;
+                // High explosive velocity to cover the ENTIRE viewport width & height
+                const speed = Math.random() * 20 + 4;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed - 2;
+                
+                this.alpha = 1;
+                this.color = pinkColors[Math.floor(Math.random() * pinkColors.length)];
+                this.size = text ? Math.floor(Math.random() * 8 + 16) : Math.floor(Math.random() * 22 + 20);
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotSpeed = (Math.random() - 0.5) * 0.25;
+                this.decay = Math.random() * 0.012 + 0.008; // Lingers longer across full screen
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vx *= 0.97;
+                this.vy *= 0.97;
+                this.vy += 0.05;
+                this.rotation += this.rotSpeed;
+                this.alpha -= this.decay;
+            }
+
+            draw(ctx) {
+                if (this.alpha <= 0) return;
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.alpha);
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+
+                if (this.text) {
+                    ctx.font = `700 ${this.size}px 'Comfortaa', sans-serif`;
+                    ctx.fillStyle = this.color;
+                    ctx.textAlign = 'center';
+                    ctx.fillText(this.text, 0, 0);
+                } else if (this.isHeartEmoji) {
+                    ctx.font = `${this.size}px sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(this.emoji, 0, 0);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size / 2, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        let textParticles = [];
+        let burstParticles = [];
+        let mouseX = -1000, mouseY = -1000;
+
+        function initParticles() {
+            textParticles = [];
+            const minDim = Math.min(width, height);
+            const isMobile = width < 600;
+            const scale = minDim / (isMobile ? 38 : 44); 
+            const count = isMobile ? 165 : 230;
+
+            for (let i = 0; i < count; i++) {
+                const t = (i / count) * Math.PI * 2 + (Math.random() * 0.05);
+                const isOutline = Math.random() < 0.65;
+                const r = isOutline ? (0.95 + Math.random() * 0.08) : (0.25 + Math.random() * 0.6);
+                const pt = getHeartPoint(t, scale);
+                const pos = { x: pt.x * r, y: pt.y * r };
+                const phraseIndex = i % bapPhrases.length;
+                const phrase = bapPhrases[phraseIndex];
+                const isKey = phraseIndex < 10 || Math.random() < 0.15;
+                textParticles.push(new TextParticle(phrase, pos, isKey));
+            }
+        }
+
+        // --- 3. ULTRA-SMOOTH ANIMATION LOOP ---
+        let startTime = performance.now();
+
+        function animate(now) {
+            const currentTime = (now - startTime) / 1000;
+            ctx.clearRect(0, 0, width, height);
+            const centerX = width / 2;
+            const centerY = height / 2 + 10;
+            const pulse = 1 + Math.sin(currentTime * 2.8) * 0.05;
+            const minDim = Math.min(width, height);
+            const scale = minDim / 44;
+
+            ctx.save();
+            ctx.translate(centerX, centerY);
+            ctx.scale(pulse, pulse);
+            ctx.beginPath();
+            for (let t = 0; t <= Math.PI * 2; t += 0.03) {
+                const pt = getHeartPoint(t, scale);
+                if (t === 0) ctx.moveTo(pt.x, pt.y);
+                else ctx.lineTo(pt.x, pt.y);
+            }
+            ctx.closePath();
+            ctx.strokeStyle = 'rgba(255, 20, 147, 0.45)';
+            ctx.lineWidth = 2.5;
+            ctx.setLineDash([8, 6]);
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.save();
+            ctx.translate(centerX, centerY);
+            ctx.scale(pulse, pulse);
+            ctx.font = `800 ${Math.floor(Math.min(width, height) * 0.06)}px 'Pacifico', cursive`;
+            ctx.fillStyle = '#ffffff';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('LOVE LOVE ❤️', 0, 0);
+            ctx.restore();
+
+            for (let i = 0; i < textParticles.length; i++) {
+                const p = textParticles[i];
+                p.update(currentTime, centerX, centerY, pulse, mouseX, mouseY);
+                p.draw(ctx);
+            }
+            for (let i = burstParticles.length - 1; i >= 0; i--) {
+                const b = burstParticles[i];
+                b.update();
+                b.draw(ctx);
+                if (b.alpha <= 0) burstParticles.splice(i, 1);
+            }
+            requestAnimationFrame(animate);
+        }
+
+        initParticles();
+        requestAnimationFrame(animate);
+
+        // --- 4. EVENT LISTENERS & SPECTACULAR BURST ---
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            if (Math.random() < 0.3) {
+                burstParticles.push(new BurstParticle(e.clientX, e.clientY, null, true));
+            }
+        });
+
+        // Unlock Audio Context on first mobile touch
+        window.addEventListener('touchstart', () => {
+            getAudioContext();
+        }, { once: true });
+
+        window.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) {
+                mouseX = e.touches[0].clientX;
+                mouseY = e.touches[0].clientY;
+                if (Math.random() < 0.4) {
+                    burstParticles.push(new BurstParticle(mouseX, mouseY, null, true));
+                }
+            }
+        }, { passive: true });
+
+        canvas.addEventListener('click', (e) => {
+            // Click on canvas spawns 35 hearts tứa lưa!
+            for (let i = 0; i < 30; i++) {
+                burstParticles.push(new BurstParticle(e.clientX, e.clientY, null, true));
+            }
+            const randomPhrase = bapPhrases[Math.floor(Math.random() * bapPhrases.length)];
+            burstParticles.push(new BurstParticle(e.clientX, e.clientY, randomPhrase, false));
+            playCuteChimeSound();
+        });
+
+        // FULL SCREEN MASSIVE FIREWORKS: 350+ Exploding Hearts all over the screen!
+        function triggerHeartBurst() {
+            // Multi-origin points across full screen: center, corners, edges
+            const points = [
+                { x: width / 2, y: height / 2 },
+                { x: width * 0.2, y: height * 0.3 },
+                { x: width * 0.8, y: height * 0.3 },
+                { x: width * 0.3, y: height * 0.7 },
+                { x: width * 0.7, y: height * 0.7 },
+                { x: width / 2, y: height * 0.2 },
+                { x: width / 2, y: height * 0.8 }
+            ];
+
+            for (let wave = 0; wave < 8; wave++) {
+                setTimeout(() => {
+                    const pt = points[wave % points.length];
+                    // Spawn 45 giant heart particles per burst origin wave
+                    for (let i = 0; i < 45; i++) {
+                        const phrase = (i % 5 === 0) ? bapPhrases[Math.floor(Math.random() * bapPhrases.length)] : null;
+                        burstParticles.push(new BurstParticle(pt.x, pt.y, phrase, true));
+                    }
+                    playCuteChimeSound();
+                }, wave * 90);
+            }
+        }
+
+        // --- 5. MODAL HANDLERS ---
+        function openModal() {
+            document.getElementById('loveModal').classList.add('active');
+            playCuteChimeSound();
+        }
+
+        function closeModal() {
+            document.getElementById('loveModal').classList.remove('active');
+            playCuteChimeSound();
+        }
+
+        // --- 6. AUDIO SYNTHESIZER ---
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let melodyTimer = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playCuteChimeSound() {
+            try {
+                const actx = getAudioContext();
+                const now = actx.currentTime;
+                const osc = actx.createOscillator();
+                const gain = actx.createGain();
+
+                const freqs = [1046.50, 1318.51, 1567.98, 2093.00];
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freqs[Math.floor(Math.random() * freqs.length)], now);
+
+                gain.gain.setValueAtTime(0.1, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+
+                osc.connect(gain);
+                gain.connect(actx.destination);
+
+                osc.start(now);
+                osc.stop(now + 0.38);
+            } catch (e) { }
+        }
+
+        // Romantic Chord Progression (Canon/Ballad style: C - G - Am - Em - F - C - F - G)
+        const romanticChords = [
+            [261.63, 329.63, 392.00, 523.25], // C Major (C4, E4, G4, C5)
+            [196.00, 246.94, 293.66, 392.00], // G Major (G3, B3, D4, G4)
+            [220.00, 261.63, 329.63, 440.00], // A Minor (A3, C4, E4, A4)
+            [164.81, 246.94, 329.63, 392.00], // E Minor (E3, B3, E4, G4)
+            [174.61, 220.00, 261.63, 349.23], // F Major (F3, A3, C4, F4)
+            [261.63, 329.63, 392.00, 523.25], // C Major
+            [174.61, 261.63, 349.23, 440.00], // F Major
+            [196.00, 293.66, 392.00, 493.88]  // G Major
+        ];
+
+        let chordIndex = 0;
+        let noteInChord = 0;
+
+        function playMelodyNote() {
+            if (!isMusicPlaying) return;
+            try {
+                const actx = getAudioContext();
+                const now = actx.currentTime;
+
+                const currentChord = romanticChords[chordIndex];
+                const note = currentChord[noteInChord];
+
+                // Dual Oscillator: Main Sine + Soft Warm Triangle Sub-tone
+                const osc1 = actx.createOscillator();
+                const osc2 = actx.createOscillator();
+                const gain = actx.createGain();
+
+                osc1.type = 'sine';
+                osc2.type = 'triangle';
+
+                osc1.frequency.setValueAtTime(note, now);
+                osc2.frequency.setValueAtTime(note / 2, now); // Bass octave
+
+                // Soft Attack & Gentle Decay for romantic acoustic feel
+                gain.gain.setValueAtTime(0, now);
+                gain.gain.linearRampToValueAtTime(0.07, now + 0.08);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
+
+                osc1.connect(gain);
+                osc2.connect(gain);
+                gain.connect(actx.destination);
+
+                osc1.start(now);
+                osc2.start(now);
+                osc1.stop(now + 1.45);
+                osc2.stop(now + 1.45);
+
+                // Advance arpeggio & chord loop
+                noteInChord = (noteInChord + 1) % currentChord.length;
+                if (noteInChord === 0) {
+                    chordIndex = (chordIndex + 1) % romanticChords.length;
+                }
+            } catch (e) { }
+
+            // Gentle rhythmic delay for romantic lullaby pace
+            const delay = 380;
+            melodyTimer = setTimeout(playMelodyNote, delay);
+        }
+
+        function toggleMusic() {
+            getAudioContext();
+            isMusicPlaying = !isMusicPlaying;
+
+            const musicIcon = document.getElementById('musicIcon');
+            const musicText = document.getElementById('musicText');
+            const bgAudio = document.getElementById('bgAudio');
+
+            if (isMusicPlaying) {
+                musicIcon.textContent = '🔊';
+                musicText.textContent = 'Tắt Nhạc';
+
+                // Thử phát bài hát US-UK MP3
+                if (bgAudio) {
+                    bgAudio.volume = 0.6;
+                    bgAudio.play().then(() => {
+                        // MP3 phát thành công!
+                    }).catch(err => {
+                        // Nếu bị chặn autoplay hoặc offline, dùng Web Audio Synth lãng mạn
+                        chordIndex = 0;
+                        noteInChord = 0;
+                        playMelodyNote();
+                    });
+                } else {
+                    chordIndex = 0;
+                    noteInChord = 0;
+                    playMelodyNote();
+                }
+            } else {
+                musicIcon.textContent = '🎵';
+                musicText.textContent = 'Bật Nhạc';
+                if (bgAudio) {
+                    bgAudio.pause();
+                }
+                if (melodyTimer) clearTimeout(melodyTimer);
+            }
+        }
+    </script>
+</body>
+
+</html>
